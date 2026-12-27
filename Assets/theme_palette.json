@@ -1,0 +1,16 @@
+{
+  "name": "MixLens Pro Neon Dark",
+  "colors": {
+    "bgDark": "#0C0C12",
+    "bgPanel": "#151520",
+    "bgPanelAlt": "#1C1C2B",
+    "borderMuted": "#2D2D44",
+    "neonPurple": "#9B4DFF",
+    "neonViolet": "#C06CFF",
+    "electricBlue": "#3B82F6",
+    "neonCyan": "#00D4FF",
+    "alertRed": "#FF3B5C",
+    "alertYellow": "#FFB82E",
+    "statusGreen": "#22E58A"
+  }
+}

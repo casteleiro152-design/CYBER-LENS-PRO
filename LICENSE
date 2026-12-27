@@ -1,0 +1,7 @@
+MixLens Pro - Source Project
+Copyright (c) 2026 MixLens Audio
+
+Third-Party Dependencies:
+- JUCE Framework (v8.0.4): Fetched via CMake FetchContent from https://github.com/juce-framework/JUCE.
+  JUCE is dual-licensed under the GNU General Public License v3 (GPLv3) and JUCE commercial licenses.
+  See https://juce.com/legal/juce-8-licence/ for full terms.

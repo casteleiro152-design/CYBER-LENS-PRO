@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MixLensProState>
+  <PARAM id="priority_profile" value="3"/>
+  <PARAM id="amount_db" value="-4.5"/>
+  <PARAM id="sensitivity" value="75"/>
+  <PARAM id="range_oct" value="1.6"/>
+  <PARAM id="attack_ms" value="12"/>
+  <PARAM id="release_ms" value="85"/>
+  <PARAM id="unmask_mode" value="0"/>
+  <PARAM id="unmask_enabled" value="1"/>
+</MixLensProState>
