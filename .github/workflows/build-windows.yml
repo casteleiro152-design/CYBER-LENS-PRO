@@ -1,0 +1,54 @@
+name: Build CyberLens Pro VST3 (Windows x64)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (Visual Studio 2022 x64)
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build CyberLens Pro VST3 and Tests
+        run: cmake --build build --config Release --target CyberLensPro_VST3 CyberLensTests --parallel
+
+      - name: Run Automated DSP & Communication Tests
+        shell: pwsh
+        run: |
+          $testExe = "build/Release/CyberLensTests.exe"
+          if (-not (Test-Path $testExe)) {
+            Write-Error "Test executable not found at $testExe"
+            exit 1
+          }
+          & $testExe
+
+      - name: Verify VST3 Bundle and Package Release
+        shell: pwsh
+        run: |
+          $vst3Path = "build/CyberLensPro_artefacts/Release/VST3/CyberLens Pro.vst3"
+          if (-not (Test-Path $vst3Path)) {
+            Write-Error "ERROR: CyberLens Pro.vst3 was not generated at $vst3Path"
+            Get-ChildItem -Recurse build/CyberLensPro_artefacts | Select-Object FullName
+            exit 1
+          }
+          New-Item -ItemType Directory -Force -Path "release_package" | Out-Null
+          Copy-Item -Recurse -Force $vst3Path "release_package/CyberLens Pro.vst3"
+          if (Test-Path "Presets") { Copy-Item -Recurse -Force "Presets" "release_package/Presets" }
+          if (Test-Path "LEEME.md") { Copy-Item -Force "LEEME.md" "release_package/LEEME.md" }
+          if (Test-Path "LICENSE") { Copy-Item -Force "LICENSE" "release_package/LICENSE" }
+          Write-Host "VST3 verified and packaged successfully:"
+          Get-ChildItem -Recurse release_package | Select-Object FullName
+
+      - name: Upload CyberLens Pro VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CyberLens-Pro-VST3-Windows-x64
+          path: release_package/
+          if-no-files-found: error
